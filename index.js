@@ -69,10 +69,10 @@ config.info = {
     jid: "@newsletter",
   },
   images: [
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910619812.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910652175.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910673893.jpg",
-    "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910702904.jpg",
+    "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png⁠",
+    "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png⁠",
+    "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png⁠",
+    "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png⁠",
   ],
 };
 
