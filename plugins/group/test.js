@@ -12,4 +12,4 @@ fff.usage = ["تست"]
 fff.command = ["تست"];
 fff.prefixe = false;
 fff.category = "group";
-export default fff;
+export default fff; 
