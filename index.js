@@ -26,7 +26,7 @@ const client = new Client({
   // pairing code
   login: {
     method: "pair",
-    number: "2‏‪01229982764‬",
+    number: "2‪01229982764‬",
     code: "LLHW1234",
   },
 
