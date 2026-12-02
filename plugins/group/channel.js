@@ -1,12 +1,13 @@
+
 const handler = async (m, { conn, text, command }) => {
   if (!text)
     return m.reply(
-      `*⪩ طريقة الاستخدام: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رابط_القناة أو كود الدعوة ⟧\n` +
-      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/CODE ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `*『 ♛ طـريـقـة الاسـتـخـدام ♛ 』*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
+      `⟦ ➊ ⟧ ⦂ .${command} ↜ ⟦ رابط القناة أو كود الدعوة ⟧\n` +
+      `⟦ ➋ ⟧ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/CODE ⟧\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
 
   try {
@@ -27,18 +28,18 @@ const handler = async (m, { conn, text, command }) => {
     const verify = meta.verification || "غير معروف";
     const jid = res.id;
 
-    let msg = `*⪩ معلومات القناة: ↯ •*\n`;
-    msg += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n`;
-    msg += `⦑ ➊ ⦒ ⦂ الاسم ↜ ⟦ ${name} ⟧\n`;
-    msg += `⦑ ➋ ⦒ ⦂ المشتركين ↜ ⟦ ${subs} ⟧\n`;
-    msg += `⦑ ➌ ⦒ ⦂ تاريخ الإنشاء ↜ ⟦ ${created} ⟧\n`;
-    msg += `⦑ ➍ ⦒ ⦂ الحالة ↜ ⟦ ${status} ⟧\n`;
-    msg += `⦑ ➎ ⦒ ⦂ التوثيق ↜ ⟦ ${verify} ⟧\n\n`;
-    msg += `*⪩ الوصف: ↯ •*\n`;
-    msg += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n`;
-    msg += `⦑ ➊ ⦒ ⦂ ${desc}\n\n`;
-    msg += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n`;
-    msg += `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+    let msg = `*『 ♛ مـعـلـومـات الـقـنـاة ♛ 』*\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+    msg += `⟦ ➊ ⟧ ⦂ الاسم ↜ ⟦ ${name} ⟧\n`;
+    msg += `⟦ ➋ ⟧ ⦂ المشتركين ↜ ⟦ ${subs} ⟧\n`;
+    msg += `⟦ ➌ ⟧ ⦂ تاريخ الإنشاء ↜ ⟦ ${created} ⟧\n`;
+    msg += `⟦ ➍ ⟧ ⦂ الحالة ↜ ⟦ ${status} ⟧\n`;
+    msg += `⟦ ➎ ⟧ ⦂ التوثيق ↜ ⟦ ${verify} ⟧\n\n`;
+    msg += `*『 ♛ وصـف الـقـنـاة ♛ 』*\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+    msg += `⟦ ➊ ⟧ ⦂ ${desc}\n\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+    msg += `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`;
 
     const img = meta.preview?.direct_path
       ? "https://mmg.whatsapp.net" + meta.preview.direct_path
@@ -48,36 +49,40 @@ const handler = async (m, { conn, text, command }) => {
       m.chat,
       {
         text: msg,
-        footer: "𝐫𝐞𝐳𝐞 ↚ 𝐕𝐈𝐈𝟕",
+        footer: "♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 ♛",
         image: img,
         buttons: [
           {
             name: "cta_copy",
             buttonParamsJson: JSON.stringify({
-              display_text: "Copy JID 💌",
+              display_text: "Copy JID ♛",
               copy_code: jid,
             }),
           },
         ],
         newsletter: {
           name: "Channel",
-          jid: "120363409527479223@newslette",
+          jid: "@newslette",
         },
       },
       { quoted: m }
     );
+
   } catch (e) {
+    console.error("[ALHWARY CHANNEL ERROR]", e);
+
     m.reply(
-      `*⪩ حصل خطأ: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ تأكد من الرابط أو الكود\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `*『 ♛ حـدث خـطـأ ♛ 』*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
+      `⟦ ➊ ⟧ ⦂ تأكد من صحة الرابط أو كود الدعوة\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
   }
 };
 
-handler.usage =  ["قناة"];
+handler.usage = ["قناة"];
 handler.category = "group";
 handler.command = ["قناة"];
+
 export default handler;
