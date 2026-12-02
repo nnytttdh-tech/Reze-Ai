@@ -1,5 +1,5 @@
 
-const MENU_IMG = "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg";
+const MENU_IMG = "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png";
 
 const handler = async (m, { conn, args, command, cli }) => {
   const senderNum = m.sender.split("@")[0].split(":")[0];
@@ -84,9 +84,9 @@ const handler = async (m, { conn, args, command, cli }) => {
   if (!selected && !args[0]) {
     const sections = [
       {
-        title: "🍂 ~ الاقـسـام ~ 🍂",
+        title: "『 ✦ الأقـسـام ✦ 』",
         rows: CATEGORIES.map((c) => ({
-          title: `⦑ ${c[0]} ⦒ ⦂ ${c[1]} ${c[3]}`,
+          title: `⟦ ${c[0]} ⟧ ✧ ${c[1]} ${c[3]}`,
           description: `↳ اضغط لعرض ${c[2] === "all" ? "جميع أوامر البوت" : `أوامر قسم ${c[1]}`}`,
           id: `.${command} ${c[0]}`,
         })),
@@ -94,29 +94,29 @@ const handler = async (m, { conn, args, command, cli }) => {
     ];
 
     const menuText = `
-رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ
-وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ
+✦━━━━━━━━━━━━━━━━━━✦
 
-  .─ִ╾ׄ─ִ─ִ╾ ࣪🍂.─ִ╾ׄ─ִ─ִ╾ ࣪
-  
-  *『 🍂 اهـلا → [ @${senderNum} ] 』*
-  
-  .─ִ╾ׄ─ִ─ִ╾ ࣪🍀.─ִ╾ׄ─ִ─ִ╾ ࣪
+  *『 ♛ أهـلًا بـك → [ @${senderNum} ] 』*
 
-*🍀 ⇢ قـائـمـة الأوامـر*
-_↳ اختار قسم من القائمة عشان يبعتلك اوامر القسم_`;
+✦━━━━━━━━━━━━━━━━━━✦
+
+*⟡ قـائـمـة أوامـر Al_H̶W̶A̶R̶Y̶*
+
+_↳ اختار قسم من القائمة عشان يبعتلك أوامر القسم_
+
+✦━━━━━━━━━━━━━━━━━━✦`;
 
     await conn.buttonV3(
       m.chat,
       {
         image: MENU_IMG,
         text: menuText,
-        footer: "reze ⇆ 𝐛𝐲 : A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶",
+        footer: "Al_H̶W̶A̶R̶Y̶ • WHATSAPP BOT",
         buttons: [
           {
             name: "single_select",
             params: {
-              title: "الاوامر",
+              title: "الأوامر",
               sections: sections,
             },
           },
@@ -142,7 +142,7 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
     await conn.sendMessage(
       m.chat,
       {
-        text: `🍂: اختار رقم صحيح من 1 لـ ${CATEGORIES.length}`,
+        text: `✦: اختار رقم صحيح من 1 لـ ${CATEGORIES.length}`,
         contextInfo: cli?.config?.info?.channel,
       },
       { quoted: status },
@@ -166,7 +166,7 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
         .filter((u) => typeof u === "string" && u.trim())
         .map((cmd) => {
           const cleanCmd = cmd.trim().replace(/^[./]/, "");
-          return `⦑ ${cat[3]} ⦒ ⦂ .${cleanCmd}`;
+          return `⟦ ${cat[3]} ⟧ ✧ .${cleanCmd}`;
         });
     })
     .join("\n");
@@ -174,20 +174,20 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
   if (!cmdsList.length) {
     await conn.sendMessage(
       m.chat,
-      { text: "🍂: القسم فاضي", contextInfo: cli?.config?.info?.channel },
+      { text: "✦: القسم فارغ", contextInfo: cli?.config?.info?.channel },
       { quoted: status },
     );
     return;
   }
 
-  const sectionText = `*⪩ ${cat[2] === "all" ? "كـل أوامـر الـبـوت" : `قـسـم ${cat[1]}`} ${cat[3]} ↯ •*
-── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── 
+  const sectionText = `*⟡ ${cat[2] === "all" ? "كـل أوامـر الـبـوت" : `قـسـم ${cat[1]}`} ${cat[3]} ✦ •*
+━━━━━━━━━━━━━━━━━━
 
 ${cmdsList}
 
-── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── 
-⦑ 🌾 ⦒ ⦂ ~ ${cli?.config?.info?.nameBot || "Reze_bot"} ↜ ⟦ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا ❤️ ⟧
-> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶ ╷`.trim();
+━━━━━━━━━━━━━━━━━━
+⟦ ♛ ⟧ ✧ ${cli?.config?.info?.nameBot || "Al_H̶W̶A̶R̶Y̶"} ↜
+> ✦ Al_H̶W̶A̶R̶Y̶ • WHATSAPP BOT`.trim();
 
   await conn.linkPreview(
     m.chat,
@@ -196,8 +196,10 @@ ${cmdsList}
       url: MENU_IMG,
       height: 438,
       width: 734,
-      title: "A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶",
-      description: cat[2] === "all" ? "قـائـمـة جـمـيـع أوامـر الـبـوت 🪻" : `قـائـمـة أوامـر قـسـم ${cat[1]} ${cat[3]}`,
+      title: "Al_H̶W̶A̶R̶Y̶",
+      description: cat[2] === "all"
+        ? "قـائـمـة جـمـيـع أوامـر الـبـوت ✦"
+        : `قـائـمـة أوامـر قـسـم ${cat[1]} ${cat[3]}`,
     },
     { quoted: status },
   );
