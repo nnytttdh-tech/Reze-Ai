@@ -1,69 +1,111 @@
+
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reze Sub | Deploy Reze WhatsApp Bot</title>
-  <meta name="description" content="Official Reze Sub website to instantly deploy and link the Reze WhatsApp bot using a direct pairing code. تنصيب وربط بوت ريزي على واتساب فورًا عبر كود الربط المباشر.">
-  <meta name="keywords" content="Reze Sub, deploy Reze bot, Reze bot, WhatsApp bot deploy, WhatsApp bot, pairing code, VII7, تنصيب بوت ريزي, بوت ريزي, تنصيب بوت واتساب, بوت واتساب, كود الربط">
-  <meta name="author" content="VII7">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0B0812">
-  <link rel="canonical" href="https://reze-sub.vercel.app/">
-  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
-  <link rel="shortcut icon" type="image/jpeg" href="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
+
+  <title>ALHWARY SUB | نظام ربط البوتات</title>
+  <meta name="description" content="ALHWARY SUB - نظام ربط وإدارة بوتات واتساب الفرعية باستخدام كود الربط.">
+  <meta name="keywords" content="ALHWARY, ALHWARY SUB, WhatsApp Bot, Sub Bot, Pairing Code">
+  <meta name="author" content="ALHWARY">
+  <meta name="theme-color" content="#090A0D">
+
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Reze Sub">
-  <meta property="og:title" content="Reze Sub | Deploy Reze WhatsApp Bot">
-  <meta property="og:description" content="Official Reze Sub website to instantly deploy and link the Reze WhatsApp bot using a direct pairing code.">
-  <meta property="og:url" content="https://reze-sub.vercel.app/">
-  <meta property="og:image" content="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
-  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reze Sub | Deploy Reze WhatsApp Bot">
-  <meta name="twitter:description" content="Official Reze Sub website to instantly deploy and link the Reze WhatsApp bot using a direct pairing code.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795212461685.jpg">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Reze Sub - Deploy Reze Bot",
-      "alternateName": ["Reze Sub", "Reze Bot", "Deploy Reze Bot", "بوت ريزي", "تنصيب بوت ريزي", "تنصيب بوت واتساب"],
-      "url": "https://reze-sub.vercel.app/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "inLanguage": ["en", "ar"],
-      "description": "Easily deploy and link the Reze WhatsApp bot using a direct pairing code. تنصيب وربط بوت ريزي على واتساب بسهولة عبر كود الربط."
-    }
-  </script>
+  <meta property="og:site_name" content="ALHWARY SUB">
+  <meta property="og:title" content="ALHWARY SUB">
+  <meta property="og:description" content="نظام ربط بوتات واتساب الفرعية">
+  
+  <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-  <header>
-    <h1>Reze Sub</h1>
-    <img src="https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1795179151331.jpg" alt="logo" />
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <h1>ALHWARY</h1>
+        <span>SUB SYSTEM</span>
+      </div>
+    </div>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
   </header>
 
-  <div class="box-sub">
-    <h1>رقم التنصيب</h1>
-    <input type="tel" id="num" placeholder="2010xxxxxxxx" />
-    <button type="button" id="submitBtn">طلب الكود</button>
-    <div id="codeBox" class="code-box"></div>
-    <p id="statusMsg" class="status-msg"></p>
-    <p>عدد البوتات المتنصبة: <span id="botsCount">...</span></p>
-  </div>
+  <main class="main-content">
+
+    <section class="hero">
+      <div class="hero-line"></div>
+      <p class="hero-label">ALHWARY TECHNOLOGY</p>
+      <h2>SUB <span>DEPLOYMENT</span></h2>
+      <p class="hero-description">
+        نظام ربط وتشغيل البوتات الفرعية
+        <br>
+        بسرعة وسهولة
+      </p>
+    </section>
+
+    <section class="box-sub">
+
+      <div class="card-heading">
+        <div class="heading-icon">A</div>
+        <div>
+          <h3>ربط بوت جديد</h3>
+          <p>أدخل رقم واتساب الخاص بك</p>
+        </div>
+      </div>
+
+      <label for="num">رقم الهاتف</label>
+
+      <input
+        type="tel"
+        id="num"
+        placeholder="2010xxxxxxxx"
+        autocomplete="tel"
+        inputmode="numeric"
+      >
+
+      <button type="button" id="submitBtn">
+        <span>طلب كود الربط</span>
+        <span class="button-arrow">←</span>
+      </button>
+
+      <div id="codeBox" class="code-box" title="اضغط لنسخ الكود"></div>
+
+      <p id="statusMsg" class="status-msg"></p>
+
+      <div class="divider"></div>
+
+      <div class="bots-counter">
+        <div class="counter-icon">⌘</div>
+        <div>
+          <span>البوتات المتصلة</span>
+          <strong id="botsCount">...</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="security-note">
+      <span>◆</span>
+      ALHWARY SECURE CONNECTION
+    </div>
+
+  </main>
 
   <footer>
-    <p>by : VII7</p>
+    <div class="footer-line"></div>
+    <p>POWERED BY <strong>ALHWARY</strong></p>
+    <span>ALL RIGHTS RESERVED © 2026</span>
   </footer>
 
   <script src="/script.js"></script>
-</body>
 
+</body>
 </html>
