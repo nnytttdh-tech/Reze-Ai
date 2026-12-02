@@ -26,17 +26,17 @@ const client = new Client({
   // pairing code
   login: {
     method: "pair",
-    number: "966569688912",
-    code: "REZE1234",
+    number: "2‏‪01229982764‬‏",
+    code: "ALHW1234",
   },
 
   // owners
   owners: [
-    { jid: "966575252858@s.whatsapp.net", lid: "269144427626750@lid" },
-    { jid: "966567158348@s.whatsapp.net", lid: "230919638098013@lid" },
-    { jid: "201066826750@s.whatsapp.net", lid: "247579682029763@lid" },
-    { lid: "1838246064203@lid" },
-    { jid: "201027439894@s.whatsapp.net", lid: "140656605450455@lid" },
+    { jid: "201556853817@s.whatsapp.net", lid: "201556853817@lid" },
+    { jid: "201556853817@s.whatsapp.net", lid: "201556853817@lid" },
+    { jid: "201211883781@s.whatsapp.net", lid: "201211883781@lid" },
+    { lid: "201211883781@lid" },
+    { jid: "201556853817@s.whatsapp.net", lid: "201211883781@lid" },
     { username: "T7_14" },  
   ],
 
@@ -55,20 +55,20 @@ const client = new Client({
 const { config } = client;
 
 config.info = {
-  nameBot: "𝐑𝐞𝐳𝐞 𝐁𝐨𝐭",
-  title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🎀 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
+  nameBot: "Al_ꞍʍⱯɹʎ ",
+  title: "Al_ĤŴÃŘЎ",
   channel: {
     isForwarded: true,
     forwardingScore: 1,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: "120363225356834044@newsletter",
-      newsletterName: "𝐔𝐧𝐢𝐨𝐧 ~ 𝐕𝐈𝐈𝟕",
+      newsletterJid: "@newsletter",
+      newsletterName: "A̶l̶_̶H̶W̶A̶R̶Y̶",
       serverMessageId: 0,
     },
   },
   newsletter: {
-    name: "𝐔𝐧𝐢𝐨𝐧 ~ 𝐕𝐈𝐈𝟕",
-    jid: "120363225356834044@newsletter",
+    name: "A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶",
+    jid: "@newsletter",
   },
   images: [
     "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1791910619812.jpg",
