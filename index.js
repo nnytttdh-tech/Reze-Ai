@@ -19,25 +19,23 @@ const client = new Client({
 
   // session
   sessionStorage: {
-    type: "sqlite",          
+    type: "sqlite",
     path: "./session",
   },
 
   // pairing code
   login: {
     method: "pair",
-    number: "2‪01229982764‬",
-    code: "LLHW1234",
+    // أرقام فقط، وأي رموز مخفية بتتمسح تلقائيًا
+    number: "201229982764".replace(/\D/g, ""),
+    code: "ALHW1234",
   },
 
   // owners
   owners: [
     { jid: "201556853817@s.whatsapp.net", lid: "201556853817@lid" },
-    { jid: "201556853817@s.whatsapp.net", lid: "201556853817@lid" },
     { jid: "201211883781@s.whatsapp.net", lid: "201211883781@lid" },
-    { lid: "201211883781@lid" },
-    { jid: "201556853817@s.whatsapp.net", lid: "201211883781@lid" },
-    { username: "T7_14" },  
+    { username: "T7_14" },
   ],
 
   // control settings
@@ -80,10 +78,11 @@ config.info = {
 
 /* ========== Send the error to owner ======== */
 
-const conn = client.sock;
-const owner = client.owners?.[0]?.jid;
-
 client.on("error", async (err) => {
+  // client.sock بيتعرّف بعد الاتصال، فنقرأه وقت حدوث الخطأ
+  const conn = client.sock;
+  const owner = config.owners?.[0]?.jid || "201556853817@s.whatsapp.net";
+
   if (!conn || !owner) return;
 
   const errorText = String(err?.stack || err?.message || err).slice(0, 3500);
@@ -99,13 +98,14 @@ client.on("error", async (err) => {
 
 const plugins = client.plug();
 plugins.notification(notifications);
+
 /* ========== Starting & Server ======== */
 
 const start = async () => {
   await client.connect();
   await subBots(client);
-  await subs.start()
-  await api({ client, subs })
+  await subs.start();
+  await api({ client, subs });
 };
 
 start().catch((err) => {
