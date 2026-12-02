@@ -1,47 +1,50 @@
+
 let handler = async (m, { conn, text, command, usedPrefix }) => {
   const sub = globalThis.subBots;
 
   if (!sub || typeof sub.list !== 'function')
     return m.reply(
-      `*⪩ مفيش SubBots متاحة: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+      `*⪩ نـظـام الـبـوتـات الـفـرعـيـة غـيـر مـتـاح ↯ •*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن البوتات الفرعية متصلة\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
 
   if (!text || !text.trim())
     return m.reply(
-      `*⪩ طريقة الاستخدام: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+      `*⪩ طـريـقـة الاسـتـخـدام ↯ •*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
       `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ رابط_القناة ⟧\n` +
-      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/0029Vb3UUKz3QxS3bgWmTc3x/220 ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} https://whatsapp.com/channel/CODE ⟧\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘`
     );
 
   const channelUrl = text.trim();
 
   const match = channelUrl.match(/whatsapp\.com\/channel\/([A-Za-z0-9]+)/);
+
   if (!match)
     return m.reply(
-      `*⪩ رابط غير صالح: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+      `*⪩ الـرابـط غـيـر صـالـح ↯ •*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
       `⦑ ➊ ⦒ ⦂ تأكد إن الرابط بالشكل ده ↜ ⟦ https://whatsapp.com/channel/CODE ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘`
     );
 
   const channelCode = match[1];
 
   const subs_ = await sub.list();
+
   if (!subs_.length)
     return m.reply(
-      `*⪩ مفيش حسابات متصلة: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+      `*⪩ لا تـوجـد حـسـابـات مـتـصـلـة ↯ •*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
       `⦑ ➊ ⦒ ⦂ ضيف بوت فرعي الأول\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘`
     );
 
   const statusMsg = await m.reply(`⏳ جاري المتابعة من ${subs_.length} حساب...`);
@@ -66,18 +69,20 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
   const successCount = results.filter(r => r.success).length;
   const failCount = results.length - successCount;
 
-  let report = `*⪩ نتيجة المتابعة: ↯ •*\n`;
-  report += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n`;
+  let report = `*⪩ نـتـيـجـة الـمـتـابـعـة ♛ ↯ •*\n`;
+  report += `━━━━━━━━━━━━━━━━━━━━\n\n`;
   report += `⦑ ➊ ⦒ ⦂ القناة ↜ ⟦ ${channelCode} ⟧\n`;
   report += `⦑ ➋ ⦒ ⦂ نجح ↜ ⟦ ${successCount} ⟧\n`;
   report += `⦑ ➌ ⦒ ⦂ فشل ↜ ⟦ ${failCount} ⟧\n`;
   report += `⦑ ➍ ⦒ ⦂ الإجمالي ↜ ⟦ ${results.length} ⟧\n\n`;
-  report += `*⪩ التفاصيل: ↯ •*\n`;
-  report += `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n`;
+  report += `*⪩ الـتـفـاصـيـل ↯ •*\n`;
+  report += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
   for (const r of results)
     report += r.success ? `✅ ${r.phone}\n` : `❌ ${r.phone} — ${r.error}\n`;
-  report += `\n── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n`;
-  report += `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`;
+
+  report += `\n━━━━━━━━━━━━━━━━━━━━\n`;
+  report += `> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘`;
 
   try {
     await conn.sendMessage(m.chat, { text: report, edit: statusMsg.key });
