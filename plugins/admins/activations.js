@@ -7,11 +7,11 @@ const handler = async (m, { conn, command, args }) => {
     if (!args[0]) {
       await conn.buttonV2(m.chat, {
         text: `*⪩ الـتـفـعـيـلات ↯ •*\n` +
-              `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-              `*『 🪻 اختار التفعيل اللي عايزه من الزرار 』*\n\n` +
-              `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-              `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
-        footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
+              `── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── \n\n` +
+              `*『 🌾 اختار التفعيل اللي عايزه من الزرار 』*\n\n` +
+              `── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── \n` +
+              `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`,
+        footer: " ⇆ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶",
         buttons: [
           {
             name: "single_select",
@@ -49,8 +49,8 @@ const handler = async (m, { conn, command, args }) => {
           }
         ],
         newsletter: {
-          name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-          jid: '120363225356834044@newsletter'
+          name: 'A̶l̶_̶H̶W̶A̶R̶Y̶',
+          jid: '@newsletter'
         }
       }, { quoted: m });
       return;
@@ -75,7 +75,7 @@ const handler = async (m, { conn, command, args }) => {
       `⦑ ➊ ⦒ ⦂ ${names[type]}\n` +
       `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ ${global.db.groups[m.chat][type] ? "مـفـعـل ✅" : "مـعـطـل ❌"} ⟧\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`
     );
   }
 
@@ -86,7 +86,7 @@ const handler = async (m, { conn, command, args }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .بـان @شـخـص\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`
     );
 
     if (!global.db.users) global.db.users = {};
@@ -113,7 +113,7 @@ const handler = async (m, { conn, command, args }) => {
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
       `⦑ ➊ ⦒ ⦂ .فـك_بـان @شـخـص\n\n` +
       `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`
     );
 
     if (global.db.users?.[mentioned]) {
@@ -127,7 +127,7 @@ const handler = async (m, { conn, command, args }) => {
             `⦑ ➊ ⦒ ⦂ الـمـسـتـخـدم ↜ ⟦ @${mentioned.split('@')[0]} ⟧\n` +
             `⦑ ➋ ⦒ ⦂ الـحـالـة ↜ ⟦ مـفـعـول ✅ ⟧\n\n` +
             `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`, 
+            `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`, 
       mentions: [mentioned] 
     }, { quoted: m });
     return;
