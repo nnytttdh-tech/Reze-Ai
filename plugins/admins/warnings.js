@@ -43,11 +43,11 @@ const handler = async (m, { conn, cli }) => {
     {
       text:
         `*⪩ 📊 ${isSelf ? "إنذاراتك" : "إنذارات العضو"} ↯ •*\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+        `── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── \n\n` +
         `⦑ 👤 ⦒ ⦂ @${user.split("@")[0].split(":")[0]}\n` +
         `⦑ ⚠️ ⦒ ⦂ عدد الإنذارات ↜ ⟦ ${count} من 3 ⟧\n\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+        `── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── \n` +
+        `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`,
       mentions: [user],
       contextInfo: cli.config.info.channel,
     },
