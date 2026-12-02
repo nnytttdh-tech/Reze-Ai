@@ -63,7 +63,7 @@ const handler = async (m, { conn, cli }) => {
         `⦑ 👤 ⦒ ⦂ @${user.split("@")[0].split(":")[0]}\n` +
         `⦑ 📊 ⦒ ⦂ عدد الإنذارات ↜ ⟦ ${warn[user]} ⟧\n\n` +
         `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+        `> ⦂  ↚ 𝐛𝐲 : A̶l̶_̶H̶W̶A̶R̶Y̶ ╷`,
       mentions: [user],
       contextInfo: cli.config.info.channel,
     },
