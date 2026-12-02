@@ -84,7 +84,7 @@ const handler = async (m, { conn, args, command, cli }) => {
   if (!selected && !args[0]) {
     const sections = [
       {
-        title: "🪻 ~ الاقـسـام ~ 🪻",
+        title: "🍂 ~ الاقـسـام ~ 🍂",
         rows: CATEGORIES.map((c) => ({
           title: `⦑ ${c[0]} ⦒ ⦂ ${c[1]} ${c[3]}`,
           description: `↳ اضغط لعرض ${c[2] === "all" ? "جميع أوامر البوت" : `أوامر قسم ${c[1]}`}`,
@@ -97,13 +97,13 @@ const handler = async (m, { conn, args, command, cli }) => {
 رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ
 وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ
 
-  .─ִ╾ׄ─ִ─ִ╾ ࣪🪻.─ִ╾ׄ─ִ─ִ╾ ࣪
+  .─ִ╾ׄ─ִ─ִ╾ ࣪🍂.─ִ╾ׄ─ִ─ִ╾ ࣪
   
-  *『 🪻 اهـلا → [ @${senderNum} ] 』*
+  *『 🍂 اهـلا → [ @${senderNum} ] 』*
   
-  .─ִ╾ׄ─ִ─ִ╾ ࣪🪻.─ִ╾ׄ─ִ─ִ╾ ࣪
+  .─ִ╾ׄ─ִ─ִ╾ ࣪🍀.─ִ╾ׄ─ִ─ִ╾ ࣪
 
-*🪻 ⇢ قـائـمـة الأوامـر*
+*🍀 ⇢ قـائـمـة الأوامـر*
 _↳ اختار قسم من القائمة عشان يبعتلك اوامر القسم_`;
 
     await conn.buttonV3(
@@ -111,7 +111,7 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
       {
         image: MENU_IMG,
         text: menuText,
-        footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
+        footer: "reze ⇆ 𝐛𝐲 : A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶",
         buttons: [
           {
             name: "single_select",
@@ -124,8 +124,8 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
             name: "cta_url",
             params: {
               display_text: "القناة",
-              url: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v",
-              merchant_url: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v",
+              url: "",
+              merchant_url: "",
             },
           },
         ],
@@ -142,7 +142,7 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
     await conn.sendMessage(
       m.chat,
       {
-        text: `🪻: اختار رقم صحيح من 1 لـ ${CATEGORIES.length}`,
+        text: `🍂: اختار رقم صحيح من 1 لـ ${CATEGORIES.length}`,
         contextInfo: cli?.config?.info?.channel,
       },
       { quoted: status },
@@ -174,20 +174,20 @@ _↳ اختار قسم من القائمة عشان يبعتلك اوامر ال
   if (!cmdsList.length) {
     await conn.sendMessage(
       m.chat,
-      { text: "🪻: القسم فاضي", contextInfo: cli?.config?.info?.channel },
+      { text: "🍂: القسم فاضي", contextInfo: cli?.config?.info?.channel },
       { quoted: status },
     );
     return;
   }
 
   const sectionText = `*⪩ ${cat[2] === "all" ? "كـل أوامـر الـبـوت" : `قـسـم ${cat[1]}`} ${cat[3]} ↯ •*
-── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── 
+── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── 
 
 ${cmdsList}
 
-── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── 
-⦑ 🪻 ⦒ ⦂ ~ ${cli?.config?.info?.nameBot || "Reze_bot"} ↜ ⟦ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا ❤️ ⟧
-> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`.trim();
+── ⋅ ⋅ ── 🍂 ── ⋅ ⋅ ── 
+⦑ 🌾 ⦒ ⦂ ~ ${cli?.config?.info?.nameBot || "Reze_bot"} ↜ ⟦ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا ❤️ ⟧
+> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶ ╷`.trim();
 
   await conn.linkPreview(
     m.chat,
@@ -196,7 +196,7 @@ ${cmdsList}
       url: MENU_IMG,
       height: 438,
       width: 734,
-      title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
+      title: "A̶̶̶l̶̶̶_̶̶̶H̶̶̶W̶̶̶A̶̶̶R̶̶̶Y̶̶̶",
       description: cat[2] === "all" ? "قـائـمـة جـمـيـع أوامـر الـبـوت 🪻" : `قـائـمـة أوامـر قـسـم ${cat[1]} ${cat[3]}`,
     },
     { quoted: status },
