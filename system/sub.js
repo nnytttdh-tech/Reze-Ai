@@ -5,7 +5,7 @@ export async function subBots(client) {
   subs = new SubBots({
     root: "./sub",
     storage: "auto",
-    code: "VII71234",
+    code: "ALHW1234",
     main: client,
     settings: {},
   });
