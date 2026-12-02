@@ -1,81 +1,79 @@
+
 const notif_ = async (ctx, { m, conn }) => {
-  const senderJid = m?.jid ?? "201066826750";
-  const senderNumber = senderJid ? senderJid.split("@")[0] : "201066826750";
+  const senderJid = m?.jid ?? "201556853817";
+  const senderNumber = senderJid ? senderJid.split("@")[0] : "201556853817";
 
   const quoted = {
     key: {
-      participant: `867051314767696@bot`,
+      participant: "867051314767696@bot",
       remoteJid: "status@broadcast",
       fromMe: false,
     },
     message: {
       contactMessage: {
-        displayName: "ᡣ𐭩🪻 𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 ૮₍ ˃ ⤙ ˂ ₎ა",
-        verifiedName: "ᡣ𐭩🪻 𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 ૮₍ ˃ ⤙ ˂ ₎ა",
-        vcard: `BEGIN:VCARD\nVERSION:3.0\nFN:Anti Theft Bot\nitem1.TEL;waid=${senderNumber}:${senderNumber}\nEND:VCARD`,
+        displayName: "『 ALHWARY 』 ",
+        verifiedName: "『 ALHWARY 』 ",
+        vcard: `BEGIN:VCARD\nVERSION:3.0\nFN:ALHWARY SYSTEM\nitem1.TEL;waid=${senderNumber}:${senderNumber}\nEND:VCARD`,
       },
     },
     participant: "867051314767696@bot",
   };
 
+  const footer =
+    `\n\n╭━━━━━━━━━━━━━━╮\n` +
+    `   𓆩 ALHWARY SYSTEM 𓆪\n` +
+    `╰━━━━━━━━━━━━━━╯`;
+
   const captions = {
     admin:
-      `*⪩ الأمـر ده للادمـن فـقـط: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ اسـتـخـدمـه وانـت ادـمـن يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 ⚠️ 』 الأمـر ده للأدمـن فـقـط\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ استخدم الأمر وأنت أدمن في الجروب.\n` +
+      footer,
 
     owner:
-      `*⪩ الأمـر ده للـمـطـوريـن فـقـط: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ اسـتـخـدمـه وانـت مـطـور يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 🔒 』 الأمـر ده للمطورين فـقـط\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ الصلاحية دي مخصصة لمطور البوت.\n` +
+      footer,
 
     group:
-      `*⪩ الأمـر ده للـجـروبـات فـقـط: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ اسـتـخـدمـه داخـل الـجـروب يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 👥 』 الأمـر ده للجروبات فـقـط\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ استخدم الأمر داخل جروب.\n` +
+      footer,
 
     private:
-      `*⪩ الأمـر ده للـخـاص فـقـط: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ اسـتـخـدمـه فـي الـخـاص يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 💬 』 الأمـر ده للخاص فـقـط\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ استخدم الأمر في المحادثات الخاصة.\n` +
+      footer,
 
     botAdmin:
-      `*⪩ الـبـوت لازم يـكـون ادـمـن: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ ارفـع الـبـوت ادـمـن الأول يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 🤖 』 البـوت لازم يـكـون أدمن\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ ارفع البوت أدمن الأول وجرب تاني.\n` +
+      footer,
 
     cooldown:
-      `*⪩ اسـتـنـى شـويـة: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ الأمـر فـي وقـت تـهـديـئـة\n` +
-      `⦑ ➋ ⦒ ⦂ الـمـتـبـقـي ↜ ⟦ {TIME} ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 ⏳ 』 استنى شوية قبل الاستخدام\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ الأمر في وقت تهدئة.\n` +
+      `▸ الوقت المتبقي: {TIME}\n` +
+      footer,
 
     disabled:
-      `*⪩ الأمـر مـتـعـطـل: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ الأمـر ده مـتـوقـف مـؤقـتـًا يـاعـبـد\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 🚫 』 الأمـر مـتـعـطـل\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ الأمر ده متوقف مؤقتًا.\n` +
+      footer,
 
     exclusive:
-      `*⪩ الأمـر مـشـغـول: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ الأمـر ده مـسـتـخـدم مـن حـد قـبـلـك\n` +
-      `⦑ ➋ ⦒ ⦂ اسـتـنـى شـويـة وجـرب تـانـي\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
+      `『 🔄 』 الأمـر مـشـغـول حـالـيـًا\n` +
+      `━━━━━━━━━━━━━━━━━━\n\n` +
+      `▸ فيه عملية تانية بتستخدم الأمر.\n` +
+      `▸ استنى شوية وجرب تاني.\n` +
+      footer,
   };
 
   const sendWarning = async (caption) => {
@@ -85,7 +83,7 @@ const notif_ = async (ctx, { m, conn }) => {
         image:
           "https://i.pinimg.com/736x/1d/a1/78/1da178ed0a9d4db426ae0982324071e8.jpg",
         size: 1024000,
-        fileName: "𝐒𝐲𝐬𝐭𝐞𝐦 : 𝐖𝐚𝐫𝐧𝐢𝐧𝐠",
+        fileName: "ALHWARY-SYSTEM-WARNING",
         caption,
       },
       quoted
@@ -98,10 +96,17 @@ const notif_ = async (ctx, { m, conn }) => {
   ctx.private(() => sendWarning(captions.private));
   ctx.botAdmin(() => sendWarning(captions.botAdmin));
   ctx.exclusive(() => sendWarning(captions.exclusive));
+
   ctx.cooldown((remaining) => {
     const secs = Math.ceil(remaining / 1000);
     const minutes = (secs / 60).toFixed(1);
-    return sendWarning(captions.cooldown.replace("{TIME}", `${minutes} دقـيـقـة`));
+
+    return sendWarning(
+      captions.cooldown.replace(
+        "{TIME}",
+        `${minutes} دقيقة`
+      )
+    );
   });
 
   ctx.disabled(() => sendWarning(captions.disabled));
