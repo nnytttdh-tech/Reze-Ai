@@ -1,15 +1,16 @@
+
 const handler = async (m, { conn, text, command, cli }) => {
   const query = (text || "").trim();
 
   if (!query) {
-    try { await m.react("🪻"); } catch {}
+    try { await m.react("♛"); } catch {}
     return m.reply(
-      `*⪩ طريقة الاستخدام: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ .${command} ↜ ⟦ ابـحـث واصـنـع حـزمـة مـلـصـقـات ⟧\n` +
-      `⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} Anime ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `*『 ♛ طـريـقـة الاسـتـخـدام ♛ 』*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
+      `⟦ ➊ ⟧ ⦂ .${command} ↜ ⟦ ابحث واصنع حزمة ملصقات ⟧\n` +
+      `⟦ ➋ ⟧ ⦂ مثال ↜ ⟦ .${command} Anime ⟧\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
   }
 
@@ -22,12 +23,12 @@ const handler = async (m, { conn, text, command, cli }) => {
     if (!res?.data?.status || !res?.data?.data || res.data.data.length === 0) {
       try { await m.react("❌"); } catch {}
       return m.reply(
-        `*⪩ ملقتش نتائج: ↯ •*\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-        `⦑ ➊ ⦒ ⦂ البحث ↜ ⟦ ${query} ⟧\n` +
-        `⦑ ➋ ⦒ ⦂ جرّب كلمة تانية\n\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-        `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+        `*『 ♛ لم يتم العثور على نتائج ♛ 』*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n\n` +
+        `⟦ ➊ ⟧ ⦂ البحث ↜ ⟦ ${query} ⟧\n` +
+        `⟦ ➋ ⟧ ⦂ جرّب كلمة بحث تانية\n\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`
       );
     }
 
@@ -38,19 +39,21 @@ const handler = async (m, { conn, text, command, cli }) => {
     await conn.StickerPack(m.chat, {
       file: urls,
       pack: query,
-      author: "VII7",
+      author: "ALHWARY",
       contextInfo: cli?.config?.info?.channel
     }, m);
 
-    try { await m.react("🪻"); } catch {}
+    try { await m.react("♛"); } catch {}
+
   } catch (error) {
     try { await m.react("❌"); } catch {}
+
     m.reply(
-      `*⪩ حصل خطأ: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
-      `⦑ ➊ ⦒ ⦂ ${error.message}\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `*『 ♛ حـدث خـطـأ ♛ 』*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
+      `⟦ ➊ ⟧ ⦂ ${error.message}\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `> ♛ 𝐀𝐥_𝐇̶𝐖̶𝐀̶𝐑̶𝐘̶ • 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
   }
 };
