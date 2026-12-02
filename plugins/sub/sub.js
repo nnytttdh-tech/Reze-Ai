@@ -1,53 +1,59 @@
+
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
-const MENU_IMG = "https://raw.githubusercontent.com/MohamedVex/Lora-Upload1/main/uploads/1794253862863.jpg";
+const MENU_IMG = "https://i.ibb.co/8gJ2Tttt/file-0000000090e481f492036a33ff943e99.png";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const handler = async (m, { conn, text, command, cli }) => {
+const handler = async (m, { conn, text, command }) => {
   try { await m.react("⚙️"); } catch {}
 
   const { subs } = require("../../system/sub.js");
+
   if (!subs) {
     try { await m.react("❌"); } catch {}
-    return m.reply("🪻: نظام البوتات الفرعية غير جاهز حالياً.");
+    return m.reply("♛: نظام البوتات الفرعية غير جاهز حالياً.");
   }
 
   const list = subs.list() || [];
+
   if (list.length >= 15) {
     try { await m.react("❌"); } catch {}
-    return m.reply("🪻: العدد مكتمل (الحد الأقصى 15 بوت فرعي).");
+    return m.reply("♛: العدد مكتمل (الحد الأقصى 15 بوت فرعي).");
   }
 
   let digits = text?.trim().replace(/\D/g, "");
+
   if (!digits) {
     digits = m.jid?.split("@")[0]?.split(":")[0]?.replace(/\D/g, "");
   }
 
   if (!digits) {
-    try { await m.react("🪻"); } catch {}
+    try { await m.react("♛"); } catch {}
     return m.reply(
-      `\u200F*⪩ طريقة الاستخدام: ↯ •*\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+      `\u200F*⪩ طـريـقـة الاسـتـخـدام ↯ •*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n\n` +
       `\u200F⦑ ➊ ⦒ ⦂ اكتب الأمر وبجانبه رقمك مع رمز الدولة\n` +
       `\u200F⦑ ➋ ⦒ ⦂ مثال ↜ ⟦ .${command} \u200E2010xxxxxxxx\u200F ⟧\n\n` +
-      `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-      `\u200E> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `\u200E> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 𝐒𝐘𝐒𝐓𝐄𝐌`
     );
   }
 
   if (subs.get(digits)?.connected) {
-    try { await m.react("🪻"); } catch {}
-    return m.reply(`\u200F🪻: الرقم مفعل بوت بالفعل ↜ ⟦ \u200E${digits}\u200F ⟧`);
+    try { await m.react("♛"); } catch {}
+    return m.reply(`\u200F♛: الرقم مفعل بوت بالفعل ↜ ⟦ \u200E${digits}\u200F ⟧`);
   }
 
   const code = await subs.addBot(digits);
+
   if (!code) {
     try { await m.react("❌"); } catch {}
-    return m.reply("🪻: فشل في استخراج كود الربط، تأكد من صحة الرقم وحاول مرة أخرى.");
+    return m.reply("♛: فشل في استخراج كود الربط، تأكد من صحة الرقم وحاول مرة أخرى.");
   }
 
   const senderNum = m.sender.split("@")[0].split(":")[0];
+
   const status = {
     key: {
       participant: `${senderNum}@s.whatsapp.net`,
@@ -63,25 +69,22 @@ const handler = async (m, { conn, text, command, cli }) => {
     participant: "0@s.whatsapp.net",
   };
 
-  const botImg = cli?.config?.info?.images?.[1] || cli?.config?.info?.images?.[0] || MENU_IMG;
-
-  try { await m.react("🪻"); } catch {}
+  try { await m.react("♛"); } catch {}
 
   await conn.buttonV2(
     m.chat,
     {
       text:
-        `\u200F*⪩ نـظـام الـبـوتـات الـفـرعـيـة 🪻 ↯ •*\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+        `\u200F*⪩ نـظـام الـبـوتـات الـفـرعـيـة ♛ ↯ •*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n\n` +
         `\u200F⦑ 📱 ⦒ ⦂ الرقم ↜ ⟦ \u200E${digits}\u200F ⟧\n` +
         `\u200F⦑ 🔑 ⦒ ⦂ الكود ↜ ⟦ \u200E${code}\u200F ⟧\n\n` +
-        `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
         `\u200F⦑ 📌 ⦒ ⦂ الـخطـوات ↜ الأجهزة المرتبطة ⬅️ الربط بكود\n` +
         `\u200F⦑ ⚠️ ⦒ ⦂ تـنـبـيـه ↜ الكود تنتهي صلاحيته خلال ثوانٍ\n\n` +
-        `\u200E> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
-      footer: "reze ⇆ 𝐛𝐲 : 𝐕𝐈𝐈𝟕",
-      image: botImg,
-      contextInfo: cli?.config?.info?.channel,
+        `\u200E> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 𝐁𝐎𝐓`,
+      footer: "♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘",
+      image: MENU_IMG,
       buttons: [
         {
           name: "cta_copy",
@@ -91,32 +94,29 @@ const handler = async (m, { conn, text, command, cli }) => {
           }),
         },
       ],
-      newsletter: {
-        name: "𝐕𝐈𝐈𝟕 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🪻",
-        jid: "120363225356834044@newsletter",
-      },
     },
     { quoted: status }
   );
 
   for (let i = 0; i < 20; i++) {
     await sleep(3000);
+
     if (subs.get(digits)?.connected) {
       return conn.linkPreview(
         m.chat,
         {
           text:
             `\u200F*⪩ ✅ تـم الاتـصـال بـنـجـاح ↯ •*\n` +
-            `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n\n` +
             `\u200F⦑ 📱 ⦒ ⦂ الرقم ↜ ⟦ \u200E${digits}\u200F ⟧\n` +
             `\u200F⦑ 🤖 ⦒ ⦂ الحالة ↜ ⟦ البوت جاهز للاستخدام الآن ⟧\n\n` +
-            `── ⋅ ⋅ ── 🪻 ── ⋅ ⋅ ── \n` +
-            `\u200E> ⦂ 𝐫𝐞𝐳𝐞 ↚ 𝐛𝐲 : 𝐕𝐈𝐈𝟕 ╷`,
-          url: botImg,
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `\u200E> ♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 𝐒𝐘𝐒𝐓𝐄𝐌`,
+          url: MENU_IMG,
           height: 438,
           width: 734,
-          title: "𝐑 𝐄 𝐙 𝐄 — 𝐕𝐈𝐈7 🪻 | 𝐁𝐨𝐭 𝐢𝐬 𝐛𝐮𝐢𝐥𝐭 𝐨𝐧 𝐭𝐡𝐞 𝐌𝐄𝐎𝐖𝐒𝐀𝐁 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤",
-          description: "نـظـام الـبـوتـات الـفـرعـيـة 🪻",
+          title: "♛ 𝐀𝐋𝐇𝐖𝐀𝐑𝐘 | 𝐏𝐑𝐄𝐌𝐈𝐔𝐌 𝐒𝐔𝐁 𝐁𝐎𝐓",
+          description: "نـظـام الـبـوتـات الـفـرعـيـة ♛",
         },
         { quoted: status }
       );
@@ -126,8 +126,7 @@ const handler = async (m, { conn, text, command, cli }) => {
   await conn.sendMessage(
     m.chat,
     {
-      text: "🪻: انتهى وقت انتظار الربط (Timeout)، يرجى طلب كود جديد.",
-      contextInfo: cli?.config?.info?.channel,
+      text: "♛: انتهى وقت انتظار الربط (Timeout)، يرجى طلب كود جديد.",
     },
     { quoted: m }
   );
